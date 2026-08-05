@@ -1,17 +1,10 @@
-local lspconfig = require("lspconfig")
 require("mason").setup()
 require("mason-lspconfig").setup()
 
-local registry = require("mason-registry")
-
-local packages = {
-  "eslint_d",
-  "prettier",
-  "csharpier",
-}
-
 vim.filetype.add({
-  extension = { ino = "cpp" },
+  extension = {
+    ino = "cpp",
+  },
 })
 
 vim.lsp.config.clangd = {
@@ -27,20 +20,16 @@ vim.lsp.config.clangd = {
 }
 vim.lsp.enable("clangd")
 
-registry.refresh(function()
-  for _, pkg_name in ipairs(packages) do
-    local pkg = registry.get_package(pkg_name)
-    if not pkg:is_installed() then
-      pkg:install()
-    end
-  end
-end)
-
-local signs = { Error = " ", Warn = " ", Hint = " ", Info = " " }
-for type, icon in pairs(signs) do
-  local hl = "DiagnosticSign" .. type
-  vim.fn.sign_define(hl, { text = icon, texthl = hl, numhl = hl })
-end
+vim.diagnostic.config({
+  signs = {
+    text = {
+      [vim.diagnostic.severity.ERROR] = '',
+      [vim.diagnostic.severity.WARN] = '',
+      [vim.diagnostic.severity.INFO] = '',
+      [vim.diagnostic.severity.HINT] = '',
+    }
+  }
+})
 
 vim.api.nvim_create_autocmd('LspAttach', {
   desc = 'LSP actions',
@@ -87,4 +76,11 @@ vim.api.nvim_create_autocmd('LspAttach', {
     -- Move to the next diagnostic
     bufmap('n', ']d', '<cmd>lua vim.diagnostic.goto_next()<cr>')
   end
+})
+
+vim.api.nvim_create_autocmd("FileType", {
+  pattern = "prisma",
+  callback = function()
+    vim.treesitter.start(0, "prisma")
+  end,
 })

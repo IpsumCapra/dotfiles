@@ -151,4 +151,3 @@ dap.configurations.cpp = {
 }
 
 dap.set_log_level("TRACE")
-require("dap.ext.vscode").load_launchjs()
