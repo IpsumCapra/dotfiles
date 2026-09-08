@@ -1,5 +1,6 @@
 require("mason").setup()
 require("mason-lspconfig").setup()
+local jdtls = require("jdtls")
 
 vim.filetype.add({
   extension = {
@@ -19,6 +20,15 @@ vim.lsp.config.clangd = {
   filetypes = { 'c', 'cpp' },
 }
 vim.lsp.enable("clangd")
+
+vim.lsp.config("jdtls", {
+  settings = {
+    java = {
+      contentProvider = { preferred = 'fernflower' },
+    }
+  }
+})
+vim.lsp.enable("jdtls")
 
 vim.diagnostic.config({
   signs = {

@@ -7,6 +7,6 @@ return
     "antoinemadec/FixCursorHold.nvim",
     "nvim-treesitter/nvim-treesitter",
     "nvim-neotest/neotest-jest",
-    "Issafalcon/neotest-dotnet"
+    "Nsidorenco/neotest-vstest"
   }
 }

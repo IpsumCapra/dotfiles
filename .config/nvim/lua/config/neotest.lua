@@ -3,9 +3,9 @@ require("neotest").setup({
     require("neotest-jest")({
       jest_test_discovery = true,
     }),
-    require("neotest-dotnet")({
+    require("neotest-vstest")({
       dap = {
-        adapter_name = os.getenv("NEOTEST_CS_ADAPTER_NAME")
+        type = os.getenv("NEOTEST_CS_ADAPTER_NAME")
       }
     })
   }
