@@ -38,9 +38,8 @@ map('n', '<C-b>', ':NvimTreeToggle<CR>', opts)
 -- diffview.lua
 vim.keymap.set('n', '<C-k>', function()
   if next(require('diffview.lib').views) == nil then
-    local vcs = require('galaxyline.provider_vcs')
-    local branch_name = vcs.get_git_branch()
-    if branch_name ~= nil then
+    local git_status = vim.b.gitsigns_status_dict
+    if git_status then
       vim.cmd('DiffviewOpen')
     end
   else

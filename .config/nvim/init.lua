@@ -28,8 +28,8 @@ require("config.keymaps")
 -- Load colorscheme.
 require("config.colors")
 
--- Load galaxyline.
-require("config.galaxyline")
+-- Load lualine.
+require("config.lualine")
 
 -- Load alpha.
 require("config.alpha")
