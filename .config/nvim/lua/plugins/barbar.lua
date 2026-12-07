@@ -24,6 +24,7 @@ return
     sidebar_filetypes = {
       NvimTree = { text = "󰉓  File Explorer" },
       DiffviewFiles = { text = "  Version Control" },
+      codecompanion = { text = "󰭻  LLM Chat" },
       ["neotest-summary"] = {
         text = "  Test Summary",
       }

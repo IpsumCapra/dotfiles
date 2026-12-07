@@ -83,3 +83,6 @@ map('n', '<leader>dr', function() require("dap").repl_open() end, opts)
 map('n', '<leader>dR', function() require("dap").repl_run_last() end, opts)
 
 map('n', '<leader>dt', function() require("dapui").toggle() end, opts)
+
+-- CodeCompanion
+map('n', '<leader>cc', "<Cmd>CodeCompanionChat Toggle<CR>", opts)
