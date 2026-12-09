@@ -86,3 +86,45 @@ map('n', '<leader>dt', function() require("dapui").toggle() end, opts)
 
 -- CodeCompanion
 map('n', '<leader>cc', "<Cmd>CodeCompanionChat Toggle<CR>", opts)
+
+-- Relative line numbers
+local relative_number_group = vim.api.nvim_create_augroup("RelativeLineNumbers", {
+  clear = true,
+})
+
+local relnum_enabled = false
+
+local function relnum_enable(enable)
+  local win = vim.api.nvim_get_current_win()
+
+  -- Only affect windows with absolute line numbers enabled
+  if relnum_enabled and vim.wo[win].number then
+    vim.opt.relativenumber = enable
+  else
+    vim.opt.relativenumber = false
+  end
+end
+
+local relnum_autocmd = function(events, enable)
+  vim.api.nvim_create_autocmd(events, {
+    group = relative_number_group,
+    callback = function()
+      relnum_enable(enable)
+    end,
+  })
+end
+
+relnum_autocmd({ "InsertEnter", "CmdlineEnter", "BufLeave", "WinLeave" }, false)
+
+relnum_autocmd({ "InsertLeave", "CmdlineLeave" }, true)
+
+relnum_autocmd({ "BufEnter", "WinEnter" },
+  vim.api.nvim_get_mode().mode == "n"
+)
+
+-- Toggle context dependent relative numbers
+map('n', '<leader>rt', function()
+  relnum_enabled = not relnum_enabled
+
+  relnum_enable(relnum_enabled)
+end, opts)
